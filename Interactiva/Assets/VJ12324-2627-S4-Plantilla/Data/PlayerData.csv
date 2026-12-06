@@ -1,0 +1,85 @@
+Player,Maze,Result,Iterations
+RandomPlayer    ,MazeOriginal ,LOSE,7
+RandomPlayer    ,MazeAlmagro  ,LOSE,46
+RandomPlayer    ,MazeFuster   ,LOSE,19
+RandomPlayer    ,MazeGarciaL  ,LOSE,8
+RandomPlayer    ,MazeGarciaS  ,LOSE,2
+RandomPlayer    ,MazeGomez    ,LOSE,11
+RandomPlayer    ,MazeGonzalez ,LOSE,25
+RandomPlayer    ,MazeHuguet  ,LOSE,26
+RandomPlayer    ,MazeIzan,LOSE,17
+RandomPlayer    ,MazeIzquierdo,LOSE,78
+RandomPlayer    ,MazeLopez    ,LOSE,2
+RandomPlayer    ,MazeMartinez ,LOSE,59
+RandomPlayer    ,MazeMontoliu ,LOSE,9
+RandomPlayer    ,MazeOriginal ,LOSE,14
+RandomPlayer    ,MazeRafael ,LOSE,5
+RandomPlayer    ,MazeSanchez  ,LOSE,6
+RandomPlayer    ,MazeSergio,LOSE,10
+RandomPlayer    ,MazeToro    ,LOSE,5
+RandomPlayer    ,MazeTrigueros,LOSE,19
+RandomPlayer    ,MazeVictor ,LOSE,10
+RandomPlayer    ,MazeYeray,LOSE,34
+SimpleRulePlayer,MazeOriginal ,WIN,16
+SimpleRulePlayer,MazeAlmagro  ,WIN,33
+SimpleRulePlayer,MazeFuster   ,LOSE,100
+SimpleRulePlayer,MazeGarciaL  ,LOSE,27
+SimpleRulePlayer,MazeGarciaS  ,LOSE,13
+SimpleRulePlayer,MazeGomez    ,LOSE,3
+SimpleRulePlayer,MazeGonzalez ,LOSE,14
+SimpleRulePlayer,MazeHuguet  ,LOSE,15
+SimpleRulePlayer,MazeIzan,LOSE,9
+SimpleRulePlayer,MazeIzquierdo,WIN,14
+SimpleRulePlayer,MazeLopez    ,LOSE,8
+SimpleRulePlayer,MazeMartinez ,LOSE,12
+SimpleRulePlayer,MazeMontoliu ,LOSE,12
+SimpleRulePlayer,MazeOriginal ,WIN,16
+SimpleRulePlayer,MazeRafael ,WIN,18
+SimpleRulePlayer,MazeSanchez  ,LOSE,25
+SimpleRulePlayer,MazeSergio,LOSE,100
+SimpleRulePlayer,MazeToro    ,WIN,48
+SimpleRulePlayer,MazeTrigueros,LOSE,100
+SimpleRulePlayer,MazeVictor ,WIN,16
+SimpleRulePlayer,MazeYeray,WIN,16
+OSLAPlayer,MazeOriginal ,LOSE,100
+OSLAPlayer,MazeAlmagro  ,LOSE,100
+OSLAPlayer,MazeFuster   ,LOSE,100
+OSLAPlayer,MazeGarciaL  ,LOSE,100
+OSLAPlayer,MazeGarciaS  ,LOSE,100
+OSLAPlayer,MazeGomez    ,LOSE,100
+OSLAPlayer,MazeGonzalez ,LOSE,100
+OSLAPlayer,MazeHuguet  ,LOSE,100
+OSLAPlayer,MazeIzan,LOSE,100
+OSLAPlayer,MazeIzquierdo,LOSE,100
+OSLAPlayer,MazeLopez    ,LOSE,100
+OSLAPlayer,MazeMartinez ,LOSE,100
+OSLAPlayer,MazeMontoliu ,LOSE,100
+OSLAPlayer,MazeOriginal ,LOSE,100
+OSLAPlayer,MazeRafael ,LOSE,100
+OSLAPlayer,MazeSanchez  ,LOSE,100
+OSLAPlayer,MazeSergio,LOSE,100
+OSLAPlayer,MazeToro    ,LOSE,100
+OSLAPlayer,MazeTrigueros,LOSE,100
+OSLAPlayer,MazeVictor ,LOSE,100
+OSLAPlayer,MazeYeray,LOSE,100
+GoodRulePlayer  ,MazeOriginal ,WIN,16
+GoodRulePlayer  ,MazeAlmagro  ,WIN,33
+GoodRulePlayer  ,MazeFuster   ,WIN,24
+GoodRulePlayer  ,MazeGarciaL  ,WIN,43
+GoodRulePlayer  ,MazeGarciaS  ,WIN,24
+GoodRulePlayer  ,MazeGomez    ,WIN,48
+GoodRulePlayer  ,MazeGonzalez ,WIN,26
+GoodRulePlayer  ,MazeHuguet  ,WIN,22
+GoodRulePlayer  ,MazeIzan,WIN,38
+GoodRulePlayer  ,MazeIzquierdo,WIN,14
+GoodRulePlayer  ,MazeLopez    ,WIN,42
+GoodRulePlayer  ,MazeMartinez ,WIN,63
+GoodRulePlayer  ,MazeMontoliu ,WIN,28
+GoodRulePlayer  ,MazeOriginal ,WIN,16
+GoodRulePlayer  ,MazeRafael ,WIN,18
+GoodRulePlayer  ,MazeSanchez  ,WIN,25
+GoodRulePlayer  ,MazeSergio,WIN,56
+GoodRulePlayer  ,MazeToro    ,WIN,48
+GoodRulePlayer  ,MazeTrigueros,WIN,31
+GoodRulePlayer  ,MazeVictor ,WIN,16
+GoodRulePlayer  ,MazeYeray,WIN,16

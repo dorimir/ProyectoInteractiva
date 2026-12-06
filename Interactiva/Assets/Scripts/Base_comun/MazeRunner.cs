@@ -7,7 +7,8 @@ using MazeAI;
 public enum Technique
 {
     OSLA,
-    QLearning
+    QLearning,
+    AStar
 }
 
 public class MazeRunner : MonoBehaviour
@@ -85,6 +86,8 @@ public class MazeRunner : MonoBehaviour
                           ql.first_goal_episode + " de " + qlEpisodes);
                 return new QLPlayer(qtable_filename);
             }
+            case Technique.AStar:
+                return new AStarPlayer();
             default:
                 return new OSLAPlayer();
         }

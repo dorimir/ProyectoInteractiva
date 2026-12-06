@@ -24,7 +24,7 @@ public static class MazeSceneSetup
 
     static void CreateScene(Technique technique, string folder, string sceneName)
     {
-        if (!AssetDatabase.IsValidFolder("Assets/Scenes/" + folder))
+        if (folder != "" && !AssetDatabase.IsValidFolder("Assets/Scenes/" + folder))
             AssetDatabase.CreateFolder("Assets/Scenes", folder);
 
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -40,19 +40,54 @@ public static class MazeSceneSetup
         var go = new GameObject("Laberinto_" + technique);
         var runner = go.AddComponent<MazeRunner>();
         runner.technique = technique;
-        runner.floorSprite = Load("Suelo");
-        runner.startSprite = Load("Inicio");
-        runner.holeSprite = Load("Agujero");
-        runner.wallSprite = Load("Muro");
-        runner.goalSprite = Load("Meta");
-        runner.playerSprite = Load("Jugador");
+        ApplyMySprites(runner);
         runner.BuildBoard();
         AddUI(runner);
 
-        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + folder + "/" + sceneName + ".unity");
+        EditorSceneManager.SaveScene(scene, "Assets/Scenes/" + (folder != "" ? folder + "/" : "") + sceneName + ".unity");
     }
 
-    [MenuItem("Tools/Laberinto/Redibujar laberinto (vista previa)")]
+    // Mis sprites (Assets/Sprites): panda = jugador, agua = pared, hueco = agujero, bandera = meta, cesped = suelo
+    const string MySpriteFolder = "Assets/Sprites/";
+
+    static void ApplyMySprites(MazeRunner runner)
+    {
+        runner.floorSprite = AssetDatabase.LoadAssetAtPath<Sprite>(MySpriteFolder + "Asset 5.png");
+        runner.startSprite = Load("Inicio");
+        runner.holeSprite = AssetDatabase.LoadAssetAtPath<Sprite>(MySpriteFolder + "Asset 3.png");
+        runner.wallSprite = AssetDatabase.LoadAssetAtPath<Sprite>(MySpriteFolder + "Asset 4.png");
+        runner.goalSprite = AssetDatabase.LoadAssetAtPath<Sprite>(MySpriteFolder + "Asset 2.png");
+        runner.playerSprite = AssetDatabase.LoadAssetAtPath<Sprite>(MySpriteFolder + "Asset 1.png");
+        runner.pathColor = new Color(0.05f, 0.35f, 0.12f);     // verde oscuro
+        EditorUtility.SetDirty(runner);
+    }
+
+    [MenuItem("Tools/Laberinto/Aplicar mis sprites a todas las escenas")]
+    public static void ApplyMySpritesToAllScenes()
+    {
+        string current = EditorSceneManager.GetActiveScene().path;
+        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+        foreach (var guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" }))
+        {
+            var scene = EditorSceneManager.OpenScene(AssetDatabase.GUIDToAssetPath(guid), OpenSceneMode.Single);
+            var runners = Object.FindObjectsByType<MazeRunner>(FindObjectsSortMode.None);
+            foreach (var r in runners) { ApplyMySprites(r); r.BuildBoard(); }
+            if (runners.Length > 0) EditorSceneManager.SaveScene(scene);
+            Debug.Log("[Laberinto] " + scene.path + ": " + runners.Length + " laberinto(s) actualizado(s)");
+        }
+        if (!string.IsNullOrEmpty(current)) EditorSceneManager.OpenScene(current);
+    }
+
+    
+[MenuItem("Tools/Laberinto/Crear escena A_STAR")]
+    public static void CreateAStarScene()
+    {
+        CreateScene(Technique.AStar, "", "A_STAR");
+        Debug.Log("[Laberinto] Escena creada: Assets/Scenes/A_STAR.unity");
+    }
+
+    
+[MenuItem("Tools/Laberinto/Redibujar laberinto (vista previa)")]
     public static void Rebuild()
     {
         var r = Object.FindFirstObjectByType<MazeRunner>();
