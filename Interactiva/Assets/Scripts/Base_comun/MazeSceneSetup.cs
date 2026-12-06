@@ -88,6 +88,14 @@ public static class MazeSceneSetup
     }
 
     
+[MenuItem("Tools/Laberinto/Restaurar laberinto original")]
+    public static void RestoreOriginal()
+    {
+        var r = Object.FindFirstObjectByType<MazeRunner>();
+        if (r != null) { r.BuildBoard(true); EditorSceneManager.MarkSceneDirty(r.gameObject.scene); }
+    }
+
+    
 [MenuItem("Tools/Laberinto/Redibujar laberinto (vista previa)")]
     public static void Rebuild()
     {

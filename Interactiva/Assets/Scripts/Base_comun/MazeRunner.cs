@@ -53,6 +53,7 @@ public class MazeRunner : MonoBehaviour
     Player player;
     Transform board, playerTf;
     LineRenderer path;
+    Maze maze;      // laberinto actual (leido de los tags de las casillas)
     Coroutine running;
     bool learns;
     int trainingIterations;
@@ -74,7 +75,7 @@ public class MazeRunner : MonoBehaviour
             {
                 string qtable_filename = Path.Combine(Application.dataPath, "..", "Data", "qtable.csv");
                 var game_state = new GameState();
-                game_state.Reset(new MazeOriginal(), maxSteps);
+                game_state.Reset(maze, maxSteps);
 
                 var ql = new QLearner();
                 ql.SetHeuristic(new HeuristicRafael());
@@ -105,7 +106,7 @@ public class MazeRunner : MonoBehaviour
         player = CreatePlayer();
         player.Reset();
         game = new Game();
-        game.game_state.Reset(new MazeOriginal(), maxSteps);
+        game.game_state.Reset(maze, maxSteps);
         UpdateTexts();
 
         while (!game.game_state.IsTerminal())
@@ -128,7 +129,7 @@ public class MazeRunner : MonoBehaviour
         string result = game.game_state.ReachedGoal() ? "ha llegado a la meta"
             : game.game_state.maze.IsHole(end.row, end.column) ? "ha caído en un agujero"
             : "no encontró la salida";
-        Debug.Log("[" + technique + "] MazeOriginal -> " + player + " " + result +
+        Debug.Log("[" + technique + "] " + maze + " -> " + player + " " + result +
                   " en " + game.game_state.GetIterationNumber() + " pasos");
         running = null;
     }
@@ -153,9 +154,13 @@ public class MazeRunner : MonoBehaviour
         path.SetPosition(last, target);
     }
 
-    public void BuildBoard()
+    // Si ya hay casillas en la escena respeta sus tags (tus cambios); si no, usa MazeOriginal.
+    // fromOriginal = true vuelve a poner el laberinto original.
+    public void BuildBoard(bool fromOriginal = false)
     {
-        Maze m = new MazeOriginal();
+        Maze m = fromOriginal ? null : ReadBoard();
+        if (m == null) m = new MazeOriginal();
+        maze = m;
 
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
@@ -173,13 +178,18 @@ public class MazeRunner : MonoBehaviour
             {
                 var floor = MakeTile("Cell_" + r + "_" + c, floorSprite, CellToWorld(r, c), 0);
                 if (firstTile == null) firstTile = floor;
-                Sprite overlay = null;
-                if (m.IsStart(r, c)) overlay = startSprite;
-                else if (m.IsHole(r, c)) overlay = holeSprite;
-                else if (m.IsWall(r, c)) overlay = wallSprite;
-                else if (m.IsGoal(r, c)) overlay = goalSprite;
-                if (overlay != null)
-                    MakeTile("Item_" + r + "_" + c, overlay, CellToWorld(r, c), 1).transform.SetParent(floor.transform, true);
+                floor.gameObject.tag = MazeCell.Tags[m.GetCell(r, c)];
+
+                var itemGo = new GameObject("Item");
+                itemGo.transform.SetParent(floor.transform, false);
+                var item = itemGo.AddComponent<SpriteRenderer>();
+                item.sortingOrder = 1;
+
+                var cell = floor.gameObject.AddComponent<MazeCell>();
+                cell.row = r;
+                cell.column = c;
+                cell.item = item;
+                cell.Refresh();
             }
 
         Pos s = m.GetStartPosition();
@@ -200,6 +210,33 @@ public class MazeRunner : MonoBehaviour
         path.enabled = showPath;
 
         if (fitCamera) FitCamera(m);
+    }
+
+    // Lee el laberinto de los tags de las casillas (null si todavia no hay casillas)
+    Maze ReadBoard()
+    {
+        Transform b = transform.Find("Board");
+        if (b == null) return null;
+        var cells = b.GetComponentsInChildren<MazeCell>();
+        if (cells.Length == 0) return null;
+        int rows = 0, cols = 0;
+        foreach (var cell in cells) { rows = Mathf.Max(rows, cell.row + 1); cols = Mathf.Max(cols, cell.column + 1); }
+        var values = new int[rows, cols];
+        foreach (var cell in cells) values[cell.row, cell.column] = MazeCell.TagToValue(cell.gameObject.tag);
+        return new MazeFromBoard(values);
+    }
+
+    // Sprite que va encima del suelo segun el tipo de casilla (0 suelo, 1 inicio, 2 agujero, 3 muro, 4 meta)
+    public Sprite SpriteForValue(int value)
+    {
+        switch (value)
+        {
+            case 1: return startSprite;
+            case 2: return holeSprite;
+            case 3: return wallSprite;
+            case 4: return goalSprite;
+            default: return null;
+        }
     }
 
     SpriteRenderer MakeTile(string name, Sprite sprite, Vector3 pos, int order)
