@@ -15,11 +15,12 @@ public static class MazeSceneSetup
         foreach (var n in new[] { "Suelo", "Inicio", "Agujero", "Muro", "Meta", "Jugador" })
             ConfigureSprite(SpriteFolder + n + ".png");
 
-        CreateScene(Technique.OSLA, "Pr2.2", "Pr22_OSLA");
-        CreateScene(Technique.QLearning, "LAB04", "LAB04_QLearning");
+        CreateScene(Technique.OSLA, "", "OSLA");
+        CreateScene(Technique.QLearning, "", "Q_LEARNER");
+        CreateScene(Technique.AStar, "", "A_STAR");
 
-        EditorSceneManager.OpenScene("Assets/Scenes/LAB04/LAB04_QLearning.unity");
-        Debug.Log("[Laberinto] Escenas creadas: Pr2.2/Pr22_OSLA y LAB04/LAB04_QLearning");
+        EditorSceneManager.OpenScene("Assets/Scenes/Q_LEARNER.unity");
+        Debug.Log("[Laberinto] Escenas creadas: OSLA, Q_LEARNER y A_STAR");
     }
 
     static void CreateScene(Technique technique, string folder, string sceneName)

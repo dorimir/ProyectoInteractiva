@@ -23,7 +23,7 @@ public class MazeRunner : MonoBehaviour
     [Range(0.02f, 2f)] public float stepDelay = 0.3f;
     public bool verbose = false;
 
-    [Header("Q-Learning (solo LAB04)")]
+    [Header("Q-Learning (solo escena Q_LEARNER)")]
     [Tooltip("Episodios de aprendizaje (n_episodes)")]
     public int qlEpisodes = 500;
 
